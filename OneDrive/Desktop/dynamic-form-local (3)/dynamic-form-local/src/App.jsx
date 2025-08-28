@@ -11,38 +11,77 @@ import DynamicForm from './components/DynamicForm'
 const PreviewPage = () => {
   const location = useLocation()
   const { schema } = location.state || {}
-  if (!schema) return <div className="max-w-3xl mx-auto card p-6">No schema to preview. <Link to="/" className="underline text-brand ml-2">Back</Link></div>
+  if (!schema) return (
+    <div className="max-w-3xl mx-auto card p-6">
+      No schema to preview. 
+      <Link to="/" className="ml-2 text-indigo-600 hover:text-indigo-800 font-medium">Back</Link>
+    </div>
+  )
   return (
     <div className="max-w-3xl mx-auto">
-      <div className="card p-6 mb-4">
-        <h1 className="text-xl font-bold">{schema.title}</h1>
-        <p className="text-sm text-gray-500">{schema.description}</p>
+      <div className="card p-6 mb-4 bg-white dark:bg-gray-800 shadow-md rounded-xl">
+        <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">{schema.title}</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{schema.description}</p>
       </div>
       <DynamicForm schema={schema} onSubmit={()=>{}} />
     </div>
   )
 }
 
-const Shell = ({ children }) => (
-  <div>
-    <header className="sticky top-0 z-40 bg-white/70 dark:bg-gray-900/70 backdrop-blur border-b border-gray-200 dark:border-gray-800">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="font-bold text-brand">Dynamic Forms</Link>
-        <nav className="text-sm flex items-center gap-4">
-          <Link to="/" className="hover:underline">Home</Link>
-          <Link to="/create" className="hover:underline">Create</Link>
+// Layout with header + sidebar styled
+const Layout = ({ children }) => {
+  return (
+    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+      {/* Sidebar */}
+      <aside className="w-64 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-lg flex flex-col">
+        <div className="px-6 py-5 font-extrabold text-lg tracking-wide border-b border-indigo-500">
+          DashBoard
+        </div>
+        <nav className="flex flex-col p-4 gap-3 text-sm">
+          <Link 
+            to="/" 
+            className="px-3 py-2 rounded-lg hover:bg-indigo-500 transition bg-black"
+          >
+            🏠 Home
+          </Link>
+          <Link 
+            to="/create" 
+            className="px-3 py-2 rounded-lg hover:bg-indigo-500 transition bg-black"
+          >
+            ➕ Create
+          </Link>
+          <Link 
+            to="/submissions/1" 
+            className="px-3 py-2 rounded-lg hover:bg-indigo-500 transition bg-black"
+          >
+            📄 Submissions
+          </Link>
         </nav>
+      </aside>
+
+      {/* Main content */}
+      <div className="flex flex-col flex-1">
+        {/* Header */}
+        <header className="h-14 bg-white dark:bg-gray-800 shadow-sm flex items-center justify-between px-6">
+          <h1 className="text-base font-semibold text-gray-800 dark:text-gray-100">
+            Dynamic Form Builder
+          </h1>
+          <ThemeToggle />
+        </header>
+
+        {/* Page content */}
+        <main className="flex-1 overflow-y-auto p-6">
+          {children}
+        </main>
       </div>
-    </header>
-    <main className="px-4 py-6">{children}</main>
-  </div>
-)
+    </div>
+  )
+}
 
 const App = () => {
   return (
     <ThemeProvider>
-      <ThemeToggle />
-      <Shell>
+      <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/create" element={<CreateOrEdit />} />
@@ -50,9 +89,17 @@ const App = () => {
           <Route path="/fill/:id" element={<FillForm />} />
           <Route path="/submissions/:id" element={<Submissions />} />
           <Route path="/preview" element={<PreviewPage />} />
-          <Route path="*" element={<div className="max-w-3xl mx-auto card p-6">Not found. <Link to="/" className="underline text-brand ml-2">Home</Link></div>} />
+          <Route 
+            path="*" 
+            element={
+              <div className="max-w-3xl mx-auto card p-6 bg-white dark:bg-gray-800 shadow rounded-lg">
+                Not found. 
+                <Link to="/" className="ml-2 text-indigo-600 hover:text-indigo-800 font-medium">Home</Link>
+              </div>
+            } 
+          />
         </Routes>
-      </Shell>
+      </Layout>
     </ThemeProvider>
   )
 }
