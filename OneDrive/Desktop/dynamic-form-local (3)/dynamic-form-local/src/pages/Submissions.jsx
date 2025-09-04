@@ -18,7 +18,7 @@ const Submissions = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto font-poppins">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="text-xl font-bold">Submissions for "{form.schema.title}"</h1>

@@ -87,7 +87,7 @@ const DynamicForm = ({ schema, onSubmit, showSteps=true }) => {
           if (showSteps && si !== currentStep) return null
           const isCol = collapsed[sec.id]
           return (
-            <div key={sec.id} className="card p-6">
+            <div key={sec.id} className="card p-6 font-poppins">
               {sec.collapsible ? (
                 <button type="button" onClick={()=> setCollapsed(prev=> ({...prev, [sec.id]: !prev[sec.id]}))} className="flex items-center justify-between w-full text-left mb-4">
                   <div>
@@ -118,7 +118,7 @@ const DynamicForm = ({ schema, onSubmit, showSteps=true }) => {
           )
         })}
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between font-poppins">
           {showSteps && (
             <div>
               {currentStep>0 && <button type="button" onClick={()=> setCurrentStep(s=> s-1)} className="btn btn-outline">Previous</button>}

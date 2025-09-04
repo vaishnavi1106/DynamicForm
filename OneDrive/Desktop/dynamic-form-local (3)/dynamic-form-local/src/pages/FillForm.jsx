@@ -12,7 +12,7 @@ const FillForm = () => {
   }
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto font-poppins">
       <div className="card p-6 mb-4">
         <h1 className="text-xl font-bold">{form.schema.title}</h1>
         <p className="text-sm text-gray-500">{form.schema.description}</p>

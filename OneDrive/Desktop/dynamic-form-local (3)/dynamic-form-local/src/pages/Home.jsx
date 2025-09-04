@@ -14,7 +14,7 @@ const Home = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900  rounded-lg">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900  rounded-lg font-poppins">
       <div className="max-w-7xl mx-auto px-4 py-8">
 
         {/* Header Section */}

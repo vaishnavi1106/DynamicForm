@@ -59,7 +59,7 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
   const current = schema.sections[active]
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 rounded-lg ">
+    <div className="min-h-screen bg-gray-50 py-8 rounded-lg  font-poppins">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Top Header */}
@@ -202,13 +202,13 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                 </div>
 
                 {current.fields.length === 0 ? (
-                  <div className="text-center text-gray-500 py-12 border-2 border-dashed rounded-lg">
+                  <div className="text-center text-white py-12 border-2 border-dashed rounded-lg ">
                     No fields yet. Click <span className="font-medium">"Add Field"</span>.
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-4 ">
                     {current.fields.map((f, fi)=> (
-                      <div key={f.id} className="border rounded-lg p-4 shadow-sm">
+                      <div key={f.id} className="border rounded-lg p-4 shadow-sm text-white">
                         <div className="flex items-center justify-between mb-3">
                           <div className="font-medium text-gray-800">{f.label} <span className="text-xs text-gray-500">({f.type})</span></div>
                           <button 
@@ -219,11 +219,11 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
                           <div>
                             <label className="block text-sm font-medium mb-1">Label</label>
                             <input 
-                              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 bg-white text-black outline-none"
                               value={f.label} 
                               onChange={e=> updateField(active, fi, { label: e.target.value })}
                             />
@@ -231,7 +231,7 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                           <div>
                             <label className="block text-sm font-medium mb-1">Name (ID)</label>
                             <input 
-                              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                              className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 bg-white text-black outline-none"
                               value={f.name} 
                               onChange={e=> updateField(active, fi, { name: e.target.value })}
                             />
@@ -240,7 +240,7 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                             <div className="md:col-span-2">
                               <label className="block text-sm font-medium mb-1">Placeholder</label>
                               <input 
-                                className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                                className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500  bg-white text-black outline-none"
                                 value={f.placeholder} 
                                 onChange={e=> updateField(active, fi, { placeholder: e.target.value })}
                               />
@@ -250,7 +250,7 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                             <div className="md:col-span-2">
                               <label className="block text-sm font-medium mb-1">Options (comma separated)</label>
                               <input 
-                                className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                                className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500  bg-white text-black outline-none"
                                 value={f.options.join(', ')} 
                                 onChange={e=> updateField(active, fi, { options: e.target.value.split(',').map(o=>o.trim()).filter(Boolean) })}
                               />
@@ -262,7 +262,7 @@ const SchemaBuilder = ({ schema: incoming, onChange, onPreview, onSave }) => {
                               checked={f.required} 
                               onChange={e=> updateField(active, fi, { required: e.target.checked })}
                             />
-                            <span className="text-sm">Required</span>
+                            <span className="text-sm text-red-500">Required</span>
                           </label>
                         </div>
                       </div>

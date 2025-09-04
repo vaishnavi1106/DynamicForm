@@ -25,17 +25,17 @@ const DocumentPreview = ({ submission }) => {
   };
 
   return (
-    <div>
+    <div className='font-poppins'>
       <button
         onClick={() => setIsPreviewOpen(true)}
-        className="flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
+        className="flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium font-poppins"
       >
         <Eye size={16} className="mr-1" />
         Preview Document
       </button>
 
       {isPreviewOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4 font-poppins">
           <div className="bg-white dark:bg-gray-800 rounded-lg w-full max-w-4xl h-full max-h-screen overflow-auto">
             <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
               <h3 className="text-lg font-semibold">Document Preview</h3>
@@ -47,7 +47,7 @@ const DocumentPreview = ({ submission }) => {
               </button>
             </div>
             
-            <div className="p-6">
+            <div className="p-6 font-poppins">
               {/* PDF viewer placeholder - in a real app you would use a PDF viewer library */}
               <div className="border-2 border-dashed border-gray-300 rounded-lg h-96 flex items-center justify-center">
                 <div className="text-center">
@@ -64,7 +64,7 @@ const DocumentPreview = ({ submission }) => {
               </div>
               
               {/* Form data summary */}
-              <div className="mt-6">
+              <div className="mt-6 font-poppins">
                 <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-3">Submitted Data</h4>
                 <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                   <pre className="text-sm overflow-auto max-h-40">

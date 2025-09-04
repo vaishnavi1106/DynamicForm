@@ -25,7 +25,10 @@ export default {
       },
       borderRadius: {
         xl2: '1.25rem',
-      }
+      },
+      fontFamily: {
+        poppins: ['Poppins'],
+      },
     },
   },
   plugins: [],

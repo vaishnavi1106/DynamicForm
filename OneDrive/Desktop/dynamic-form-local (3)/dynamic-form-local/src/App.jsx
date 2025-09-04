@@ -8,6 +8,7 @@ import FillForm from './pages/FillForm'
 import Submissions from './pages/Submissions'
 import DynamicForm from './components/DynamicForm'
 
+// Import Google Fonts Poppins in index.css (step below)
 const PreviewPage = () => {
   const location = useLocation()
   const { schema } = location.state || {}
@@ -18,12 +19,12 @@ const PreviewPage = () => {
     </div>
   )
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto font-poppins">
       <div className="card p-6 mb-4 bg-white dark:bg-gray-800 shadow-md rounded-xl">
         <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">{schema.title}</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400">{schema.description}</p>
       </div>
-      <DynamicForm schema={schema} onSubmit={()=>{}} />
+      <DynamicForm schema={schema} onSubmit={() => {}} />
     </div>
   )
 }
@@ -31,7 +32,7 @@ const PreviewPage = () => {
 // Layout with header + sidebar styled
 const Layout = ({ children }) => {
   return (
-    <div className="flex h-screen bg-gray-100 dark:bg-gray-900">
+    <div className="flex h-screen bg-gray-100 dark:bg-gray-900 font-poppins">
       {/* Sidebar */}
       <aside className="w-64 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-lg flex flex-col">
         <div className="px-6 py-5 font-extrabold text-lg tracking-wide border-b border-indigo-500">

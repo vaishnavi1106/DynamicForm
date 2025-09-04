@@ -27,7 +27,7 @@ const CreateOrEdit = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto font-poppins">
       <SchemaBuilder schema={schema} onChange={setSchema} onPreview={()=> nav('/preview', { state: { schema } })} onSave={handleSave}/>
     </div>
   )
